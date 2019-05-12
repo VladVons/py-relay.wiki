@@ -8,35 +8,62 @@ Each section is an array of instructions to be executed by programm.
 {
     "Run":{
         "Start":[
-            {"Enable":true,   "ClassRef":"GroupOnStart"}
+            {"Enable":true,   "ClassRef":"SensorUptimeSys"}
         ],
         "Loop":[
             {"Enable":true,  "ClassRef":"Sleep_1"},
-            {"Enable":false, "ClassRef":"GroupRaspi"},
-            {"Enable":false,  "ClassRef":"Sensor_CPU_Temp"},
-            {"Enable":false,  "ClassRef":"SensorUptimeSys"}
+            {"Enable":true,  "ClassRef":"Sensor_CPU_Temp"}
         ],
         "Finish":[
-            {"Enable":false,   "ClassRef":"GroupOnFinish"}
+            {"Enable":true,   "ClassRef":"SensorUptimeApp"}
         ]
     },
    "Include":[
-        {"Enable":true,  "File":"IncDefault.json"},
-        {"Enable":true,  "File":"IncClassGroup.json"},
-        {"Enable":false, "File":"IncClassSolar.json"},
-        {"Enable":true,  "File":"IncClassRelay.json"},
-        {"Enable":true,  "File":"IncClassRasPi.json"}
+
     ],
     "Action":[
-        {"OnValue": {"Enable":true,  "ClassRef":"GroupOnValue"}},
-        {"OnError": {"Enable":true,  "ClassRef":"WriteLogErr"}},
-        {"OnRange": {"Enable":true,  "ClassRef":"WriteLogErr"}}
+        {"OnValue": {"Enable":true,  "ClassRef":"GroupOnValue"}}
     ],
     "Default":[
 
     ],
     "Class":[
-
+        {
+            "Class":"TControlSleep",
+            "Alias":"Sleep_1",
+            "Parameter":{"Time":1}
+        },
+        {
+            "Class":"TDeviceGroup",
+            "Alias":"GroupOnValue",
+            "Checks": [
+                {"Enable":true,  "Always":"xASetValue('$WriteConsole')"},
+                {"Enable":false, "Always":"xASetValue('$MQTT')"}
+            ]
+        },
+        {
+            "Class":"TControlWriteConsole",
+            "Alias":"WriteConsole"
+        },
+        {
+            "Class":"TSensorUptimeApp",
+            "Alias":"SensorUptimeApp",
+            "Parameter":{"Unit":"S"}
+        },
+        {
+            "Class":"TSensorUptimeSys",
+            "Alias":"SensorUptimeSys",
+            "Parameter":{"Unit":"S"}
+        },
+        {
+            "Class":"TSensorFile_CPU_Temp",
+            "Alias":"Sensor_CPU_Temp"
+        },
+        {
+            "Class":"TControlMQTT",
+            "Alias":"MQTT",
+            "Parameter": {"Host": "YourHostName", "Topic": "YourTopicName"}
+        } 
     ]
 }
 </pre>
