@@ -1,1 +1,2 @@
-The main application file "py-relay.json" is located in the certain profile directory.    
+The main application file "py-relay.json" is located in the certain profile directory. The default directory is "Plugin/Profile/Default", but can be changed to any other location with command line option (-p, --Profile).
+    
