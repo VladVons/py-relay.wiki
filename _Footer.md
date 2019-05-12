@@ -2,12 +2,12 @@ The main application file "py-relay.json" is located in the certain profile dire
 
 py-relay.json is a [JSON](https://en.wikipedia.org/wiki/JSON) file format that contains all programm logic, devices and algorithms to be parsed and consist of following sections:
 
-==Run==
-Start
-Loop
-Finish
+* ### Run
+* * ### Start
+* * ### Loop
+* * ### Finish
 
-==Include==
-==Action==
-Default
-Device
+### Include
+### Action
+### Default
+### Device
