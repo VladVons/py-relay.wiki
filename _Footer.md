@@ -4,11 +4,11 @@ The default directory is "Plugin/Profile/Default", but can be changed to any oth
 py-relay.json is a native [JSON](https://en.wikipedia.org/wiki/JSON) file format that contains all programm logic, devices and algorithms to be parsed and consist of sections.
 Each section is an array of instructions to be executed by programm.
 
+Simple py-relay.json configuration ussage
 <pre>
 {
     "Run":{
         "Start":[
-            {"Enable":true,   "ClassRef":"SensorUptimeSys"}
         ],
         "Loop":[
             {"Enable":true,  "ClassRef":"Sleep_1"},
@@ -48,11 +48,6 @@ Each section is an array of instructions to be executed by programm.
         {
             "Class":"TSensorUptimeApp",
             "Alias":"SensorUptimeApp",
-            "Parameter":{"Unit":"S"}
-        },
-        {
-            "Class":"TSensorUptimeSys",
-            "Alias":"SensorUptimeSys",
             "Parameter":{"Unit":"S"}
         },
         {
